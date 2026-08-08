@@ -1,34 +1,13 @@
-## ⚠️ Deprecation Notice
-> [!WARNING]
-> The `serverless-python-requirements` plugin has been **deprecated** and is no longer maintained as a standalone package.  
->
-> Its functionality is now **fully integrated into [Serverless Framework v4.22.0+](https://github.com/serverless/serverless/releases/tag/v4.22.0)**, including:
-> - Built-in support for **[uv](https://github.com/astral-sh/uv)** project management  
-> - All dependencies upgraded to their **latest secure and maintained versions**  
-> - Full **backward compatibility** with existing configurations  
-> - Covered under the same **SLA and maintenance policy** as the Serverless Framework itself  
->
-> The repository has been **archived** and remains available for reference only.  
-> **No further updates or releases will be published.**
->
-> ### Migration instructions
-> - Remove `serverless-python-requirements` from your `plugins` list in `serverless.yml`
-> - Remove it from your `package.json` dependencies
-> - The built-in integration in Serverless Framework now **activates automatically** when a `custom.pythonRequirements` block is present in your config  
->
-> ### Documentation and support
-> 📘 Refer to the official Serverless Framework documentation for details on Python packaging:  
-> [Serverless Framework – Python packaging guide](https://www.serverless.com/framework/docs/providers/aws/guide/python)
->
-> 💬 For any future **issues or feature requests**, please use the main [Serverless Framework repository](https://github.com/serverless/serverless).
->
-> Thank you to all contributors and users for your support and feedback! 💪
+# Serverless Python Requirements DTTL
 
-# Serverless Python Requirements
+> [!IMPORTANT] > `serverless-python-requirements-dttl` is an independently maintained fork of the
+> archived [`serverless-python-requirements`](https://www.npmjs.com/package/serverless-python-requirements)
+> plugin. It is not an official Serverless Framework plugin. The original MIT
+> license and copyright notices are retained.
 
 [![serverless](http://public.serverless.com/badges/v3.svg)](http://www.serverless.com)
-![Github Actions](https://github.com/UnitedIncome/serverless-python-requirements/workflows/Test/badge.svg)
-[![npm](https://img.shields.io/npm/v/serverless-python-requirements.svg)](https://www.npmjs.com/package/serverless-python-requirements)
+[![GitHub Actions](https://github.com/totekp/serverless-python-requirements-dttl/actions/workflows/validate.yml/badge.svg)](https://github.com/totekp/serverless-python-requirements-dttl/actions/workflows/validate.yml)
+[![npm](https://img.shields.io/npm/v/serverless-python-requirements-dttl.svg)](https://www.npmjs.com/package/serverless-python-requirements-dttl)
 [![code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](https://github.com/prettier/prettier)
 
 A Serverless Framework plugin to automatically bundle dependencies from `requirements.txt` and make them available in your `PYTHONPATH`.
@@ -44,12 +23,18 @@ _Capital One considers itself the bank a technology company would build. It's de
 ## Install
 
 ```shell
-sls plugin install -n serverless-python-requirements
+npm install --save-dev serverless-python-requirements-dttl
 ```
 
-This will automatically add the plugin to your project's `package.json` and the plugins section of its
-`serverless.yml`. That's all that's needed for basic use! The plugin will now bundle your python
-dependencies specified in your `requirements.txt` or `Pipfile` when you run `sls deploy`.
+Add the plugin to `serverless.yml`:
+
+```yaml
+plugins:
+  - serverless-python-requirements-dttl
+```
+
+The plugin will bundle the Python dependencies specified in `requirements.txt` or `Pipfile`
+when you run `sls deploy`.
 
 For a more in depth introduction on how to use this plugin, check out
 [this post on the Serverless Blog](https://serverless.com/blog/serverless-python-packaging/)
@@ -618,7 +603,7 @@ provider:
   runtime: python311
 
 plugins:
-  - serverless-python-requirements
+  - serverless-python-requirements-dttl
   - serverless-scaleway-functions
 ```
 

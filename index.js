@@ -3,7 +3,6 @@
 
 const BbPromise = require('bluebird');
 const fse = require('fs-extra');
-const values = require('lodash.values');
 const {
   addVendorHelper,
   removeVendorHelper,
@@ -122,7 +121,9 @@ class ServerlessPythonRequirements {
     let inputOpt = this.serverless.processedInput.options;
     return inputOpt.function
       ? [this.serverless.service.functions[inputOpt.function]]
-      : values(this.serverless.service.functions).filter((func) => !func.image);
+      : Object.values(this.serverless.service.functions).filter(
+          (func) => !func.image
+        );
   }
 
   /**

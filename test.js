@@ -1,8 +1,8 @@
+const assert = require('node:assert/strict');
+const nodeTest = require('node:test');
 const crossSpawn = require('cross-spawn');
-const glob = require('glob-all');
+const { globSync } = require('glob');
 const JSZip = require('jszip');
-const sha256File = require('sha256-file');
-const tape = require('tape-promise/tape');
 
 const {
   chmodSync,
@@ -20,6 +20,27 @@ const { getUserCachePath, sha256Path } = require('./lib/shared');
 
 const initialWorkingDir = process.cwd();
 
+const createAssertions = () => ({
+  deepEqual: (actual, expected, message) =>
+    assert.deepStrictEqual(actual, expected, message),
+  end: () => {},
+  equal: (actual, expected, message) =>
+    assert.strictEqual(actual, expected, message),
+  fail: (error) => {
+    if (error instanceof Error) throw error;
+    assert.fail(error);
+  },
+  false: (value, message) => assert.ok(!value, message),
+  true: (value, message) => assert.ok(value, message),
+});
+
+const runTest = (description, options, fn) =>
+  nodeTest(description, { skip: options.skip }, () => fn(createAssertions()));
+runTest.skip = (description, options, fn) =>
+  nodeTest.skip(description, options, () => fn(createAssertions()));
+
+const tape = { test: runTest };
+
 const mkCommand =
   (cmd) =>
   (args, options = {}) => {
@@ -34,12 +55,12 @@ const mkCommand =
       options
     );
     if (error && !options['noThrow']) {
-      console.error(`Error running: ${quote([cmd, ...args])}`); // eslint-disable-line no-console
+      console.error(`Error running: ${quote([cmd, ...args])}`);
       throw error;
     }
     if (status && !options['noThrow']) {
-      console.error('STDOUT: ', stdout.toString()); // eslint-disable-line no-console
-      console.error('STDERR: ', stderr.toString()); // eslint-disable-line no-console
+      console.error('STDOUT: ', stdout.toString());
+      console.error('STDERR: ', stderr.toString());
       throw new Error(
         `${quote([cmd, ...args])} failed with status code ${status}`
       );
@@ -80,7 +101,7 @@ const teardown = () => {
       'serverless.yml.bak',
       'module1/foobar',
       getUserCachePath(),
-      ...glob.sync('serverless-python-requirements-*.tgz'),
+      ...globSync('serverless-python-requirements-*.tgz'),
     ].map((path) => removeSync(path));
     if (!cwd.endsWith('base with a space')) {
       try {
@@ -191,7 +212,7 @@ const canUseDocker = () => {
   let result;
   try {
     result = crossSpawn.sync('docker', ['ps']);
-  } catch (e) {
+  } catch {
     return false;
   }
   return result.status === 0;
@@ -242,10 +263,10 @@ test('py3.9 packages have the same hash', async (t) => {
   const { stdout: path } = npm(['pack', '../..']);
   npm(['i', path]);
   sls(['package'], { env: {} });
-  const fileHash = sha256File('.serverless/sls-py-req-test.zip');
+  const fileHash = sha256Path('.serverless/sls-py-req-test.zip');
   sls(['package'], { env: {} });
   t.equal(
-    sha256File('.serverless/sls-py-req-test.zip'),
+    sha256Path('.serverless/sls-py-req-test.zip'),
     fileHash,
     'packages have the same hash'
   );

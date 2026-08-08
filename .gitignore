@@ -44,7 +44,6 @@ admin.env
 __pycache__
 
 #NODE STUFF
-package-lock.json
 yarn.lock
 
 # Lockfiles

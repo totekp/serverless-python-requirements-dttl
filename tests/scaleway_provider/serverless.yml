@@ -7,7 +7,7 @@ provider:
   runtime: python39
 
 plugins:
-  - serverless-python-requirements
+  - serverless-python-requirements-dttl
   - serverless-scaleway-functions
 
 custom:

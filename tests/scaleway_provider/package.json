@@ -9,7 +9,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "serverless-python-requirements": "file:serverless-python-requirements-6.0.0.tgz",
+    "serverless-python-requirements-dttl": "file:serverless-python-requirements-dttl-7.0.0.tgz",
     "serverless-scaleway-functions": "^0.4.8"
   }
 }

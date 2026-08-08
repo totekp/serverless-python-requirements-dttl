@@ -39,14 +39,8 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish
 
-      # Note: No need to install dependencies as:
-      # 1. We have retrieved cached `node_modules` for very same `package.json`
-      #    as stored with recent `master `build
-      # 2. If for some reason cache retrieval fails `npx` will download and install
-      #    `github-release-from-cc-changelog`
-
       - name: Publish release notes
         run: |
           TEMP_ARRAY=($(echo $GITHUB_REF | tr "/" "\n"))
           TAG=${TEMP_ARRAY[@]: -1}
-          npx github-release-from-cc-changelog $TAG
+          gh release create "$TAG" --generate-notes --verify-tag

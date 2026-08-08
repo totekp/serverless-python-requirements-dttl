@@ -23,4 +23,4 @@ functions:
     module: module2
 
 plugins:
-  - serverless-python-requirements
+  - serverless-python-requirements-dttl
